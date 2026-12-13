@@ -40,8 +40,9 @@ void read_txt() {
 					if (str[k] == ']') break;
 					k++;
 				}
-				msg->time = calloc(k - i - 1, sizeof(char));
-				strncpy(msg->time, &str[i + 3], k - i - 2);
+				// 시각은 str[i + 3]부터 str[k - 1]까지 → 길이 k - i - 3
+				msg->time = calloc(k - i - 2, sizeof(char));
+				strncpy(msg->time, &str[i + 3], k - i - 3);
 
 				int len_content = strlen(&str[k + 2]);
 				msg->content = calloc(len_content + 1, sizeof(char));
