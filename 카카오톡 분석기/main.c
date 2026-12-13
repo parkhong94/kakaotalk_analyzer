@@ -29,7 +29,11 @@ int main(void) {
 			break;
 		}
 		else if (N == 1) {
-			read_txt();
+			char filename[260];
+			printf("불러올 파일 이름 > ");
+			if (fgets(filename, sizeof(filename), stdin) == NULL) break;
+			filename[strcspn(filename, "\r\n")] = '\0';	// 끝의 엔터 지우기
+			read_txt(filename);
 		}
 		else if (N == 2) {
 			printf("총 메시지 수: %d개\n", cnt);

@@ -4,8 +4,8 @@
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
-void read_txt() {
-	FILE* f = fopen("week1_data.txt", "r");
+void read_txt(const char* filename) {
+	FILE* f = fopen(filename, "r");
 	if (f == NULL) {
 		printf("읽기 X\n");
 		return;
