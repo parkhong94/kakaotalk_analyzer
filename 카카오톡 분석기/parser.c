@@ -10,7 +10,7 @@ void read_txt() {
 		printf("읽기 X\n");
 		return;
 	}
-	char str[1001];
+	char str[2048];	// 내용 1000바이트 + 앞의 [이름] [시각] 까지 들어가게 넉넉히
 	char* date = calloc(30, sizeof(char));
 	while (fgets(str, sizeof(str), f) != NULL) {
 		str[strcspn(str, "\r\n")] = '\0';
