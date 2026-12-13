@@ -36,6 +36,6 @@ int main(void) {
 		}
 	}
 
-
+	free_messages();	// 프로그램 끝나기 전에 동적할당한 메모리 전부 해제
 	return 0;
 }

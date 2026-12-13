@@ -10,6 +10,7 @@ void read_txt() {
 		printf("읽기 X\n");
 		return;
 	}
+	free_messages();	// 전에 불러온 데이터가 있으면 지우고 새로 읽기
 	char str[2048];	// 내용 1000바이트 + 앞의 [이름] [시각] 까지 들어가게 넉넉히
 	char* date = calloc(100, sizeof(char));
 	while (fgets(str, sizeof(str), f) != NULL) {
@@ -29,6 +30,7 @@ void read_txt() {
 		if (str[0] == '[' && str[i] == ']' && str[i + 1] == ' ' && str[i + 2] == '[') {
 			if (strncmp(&str[i + 3], "오전", 6) == 0 || strncmp(&str[i + 3], "오후", 6) == 0) {
 				Message* msg = store_msg();
+				if (msg == NULL) break;
 				msg->date = calloc(strlen(date) + 1, sizeof(char));
 				strcpy(msg->date, date);
 
