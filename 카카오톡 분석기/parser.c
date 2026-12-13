@@ -11,12 +11,12 @@ void read_txt() {
 		return;
 	}
 	char str[2048];	// 내용 1000바이트 + 앞의 [이름] [시각] 까지 들어가게 넉넉히
-	char* date = calloc(30, sizeof(char));
+	char* date = calloc(100, sizeof(char));
 	while (fgets(str, sizeof(str), f) != NULL) {
 		str[strcspn(str, "\r\n")] = '\0';
 		int j = 0;
 		if (strncmp(str, "---------------", 15) == 0) {
-			while (1) {
+			while (j < 98) {	// date 공간(100)을 넘지 않게
 				date[j] = str[16 + j];
 				if (str[16 + j + 1] == ' ' && str[16 + j + 2] == '-') break;
 				j++;
